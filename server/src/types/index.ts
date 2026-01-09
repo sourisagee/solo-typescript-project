@@ -18,6 +18,7 @@ export interface UserAttributes {
   email: string;
   /** Хешированный пароль пользователя */
   password: string;
+  role: 'writer' | 'user';
   /** Дата создания записи */
   createdAt?: Date;
   /** Дата последнего обновления записи */
@@ -65,11 +66,15 @@ export interface TaskCreationAttributes extends Optional<TaskAttributes, 'id'> {
  * Класс модели User с типами Sequelize
  * Используется для типизации операций с таблицей Users
  */
-export class UserModel extends Model<UserAttributes, UserCreationAttributes> implements UserAttributes {
+export class UserModel
+  extends Model<UserAttributes, UserCreationAttributes>
+  implements UserAttributes
+{
   declare id: number;
   declare username: string;
   declare email: string;
   declare password: string;
+  declare role: 'writer' | 'user';
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
 
@@ -89,7 +94,10 @@ export class UserModel extends Model<UserAttributes, UserCreationAttributes> imp
  * Класс модели Task с типами Sequelize
  * Используется для типизации операций с таблицей Tasks
  */
-export class TaskModel extends Model<TaskAttributes, TaskCreationAttributes> implements TaskAttributes {
+export class TaskModel
+  extends Model<TaskAttributes, TaskCreationAttributes>
+  implements TaskAttributes
+{
   declare id: number;
   declare title: string;
   declare genre: string;
@@ -244,7 +252,7 @@ export interface TypedResponse extends Response {
 export type MiddlewareFunction = (
   req: Request,
   res: TypedResponse,
-  next: NextFunction
+  next: NextFunction,
 ) => void | Promise<void>;
 
 // ============================================================================
@@ -258,6 +266,7 @@ export interface CreateUserData {
   username: string;
   email: string;
   password: string;
+  role?: 'writer' | 'user';
 }
 
 /**
@@ -285,27 +294,4 @@ export interface UpdateTaskData {
   title?: string;
   genre?: string;
   description?: string;
-}
-
-// ============================================================================
-// Интерфейсы для Email сервиса
-// ============================================================================
-
-/**
- * Результат отправки email
- */
-export interface MailResult {
-  success: boolean;
-  messageId: string;
-}
-
-// ============================================================================
-// Расширение типов для Multer
-// ============================================================================
-
-/**
- * Request с загруженным файлом
- */
-export interface RequestWithFile extends Request {
-  file?: Express.Multer.File;
 }
