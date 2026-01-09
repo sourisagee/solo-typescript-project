@@ -70,7 +70,8 @@ class TaskService {
     try {
       const newTask = await Task.create({
         title: data.title,
-        status: data.status || false,
+        genre: data.genre,
+        description: data.description,
         user_id: data.user_id,
       });
 
@@ -89,10 +90,11 @@ class TaskService {
 
       if (!taskToUpdate) return null;
 
-      const taskInstance = taskToUpdate as Model & { title: string; status: boolean };
+      const taskInstance = taskToUpdate as Model & { title: string; genre: string, description: string };
 
       if (data.title !== undefined) taskInstance.title = data.title;
-      if (data.status !== undefined) taskInstance.status = data.status;
+      if (data.genre !== undefined) taskInstance.genre = data.genre;
+      if (data.description !== undefined) taskInstance.description = data.description;
 
       await taskInstance.save();
 
