@@ -61,9 +61,7 @@ class UserController {
       const { refreshToken } = req.cookies as { refreshToken?: string };
 
       if (!refreshToken) {
-        res
-          .status(401)
-          .json(formatResponse(401, 'Refresh token is missing', null, 'No token'));
+        res.status(401).json(formatResponse(401, 'Refresh token is missing', null, 'No token'));
         return;
       }
 
@@ -72,10 +70,9 @@ class UserController {
         process.env.SECRET_REFRESH_TOKEN as string,
       ) as JwtPayload;
 
-      const { accessToken: newAccessToken, refreshToken: newRefreshToken } =
-        generateJwtTokens({
-          user: decoded.user,
-        });
+      const { accessToken: newAccessToken, refreshToken: newRefreshToken } = generateJwtTokens({
+        user: decoded.user,
+      });
 
       res
         .status(200)
@@ -100,10 +97,16 @@ class UserController {
     // мяу
     // мяу с:
 
-    const { username, email, password } = req.body as {
+    const {
+      username,
+      email,
+      password,
+      role = 'user',
+    } = req.body as {
       username: string;
       email: string;
       password: string;
+      role?: 'writer' | 'user';
     };
     const { isValid, error } = User.validateSignUpData({ username, email, password });
 
@@ -133,6 +136,7 @@ class UserController {
         username,
         email: email.toLowerCase(),
         password,
+        role: role || 'user',
       });
 
       if (!newUser) {
@@ -162,9 +166,7 @@ class UserController {
         );
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Internal server error', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Internal server error', null, errorMessage));
     }
   }
 
@@ -197,9 +199,7 @@ class UserController {
       const isPasswordValid = await bcrypt.compare(password, foundUser.password);
 
       if (!isPasswordValid) {
-        res
-          .status(400)
-          .json(formatResponse(400, 'Невалидный пароль', null, 'Невалидный пароль'));
+        res.status(400).json(formatResponse(400, 'Невалидный пароль', null, 'Невалидный пароль'));
         return;
       }
 
@@ -207,6 +207,7 @@ class UserController {
         id: foundUser.id,
         username: foundUser.username,
         email: foundUser.email,
+        role: foundUser.role,
       };
 
       const { accessToken, refreshToken } = generateJwtTokens({ user: userForToken });
@@ -217,9 +218,7 @@ class UserController {
         .json(formatResponse(200, 'Успешный вход', { user: userForToken, accessToken }));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Internal server error', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Internal server error', null, errorMessage));
     }
   }
 
@@ -228,9 +227,7 @@ class UserController {
       res.clearCookie('refreshToken').json(formatResponse(200, 'Успешный выход'));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Internal server error', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Internal server error', null, errorMessage));
     }
   }
 
@@ -256,9 +253,7 @@ class UserController {
       if (email && !User.validateEmail(email)) {
         res
           .status(400)
-          .json(
-            formatResponse(400, 'Некорректный формат почты', null, 'Некорректная почта'),
-          );
+          .json(formatResponse(400, 'Некорректный формат почты', null, 'Некорректная почта'));
         return;
       }
 
@@ -269,12 +264,7 @@ class UserController {
           res
             .status(400)
             .json(
-              formatResponse(
-                400,
-                'Эта почта уже используется',
-                null,
-                'Эта почта уже существует',
-              ),
+              formatResponse(400, 'Эта почта уже используется', null, 'Эта почта уже существует'),
             );
           return;
         }
@@ -303,9 +293,7 @@ class UserController {
         );
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Internal server error', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Internal server error', null, errorMessage));
     }
   }
 
