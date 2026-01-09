@@ -1,7 +1,8 @@
 export interface TaskAttributes {
   id: number;
   title: string;
-  status: boolean;
+  genre: string;
+  description: string;
   user_id: number;
   createdAt?: string;
   updatedAt?: string;
@@ -9,13 +10,15 @@ export interface TaskAttributes {
 
 export interface CreateTaskData {
   title: string;
-  status?: boolean;
+  genre: string;
+  description: string;
   user_id: number;
 }
 
 export interface UpdateTaskData {
   title?: string;
-  status?: boolean;
+  genre?: string;
+  description?: string;
 }
 
 export interface DeleteTaskResponse {

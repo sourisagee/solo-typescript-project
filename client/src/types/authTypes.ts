@@ -2,7 +2,7 @@ export interface UserAttributes {
   id: number;
   username: string;
   email: string;
-  role?: 'admin' | 'user';
+  role?: 'writer' | 'user';
   createdAt?: string;
   updatedAt?: string;
 }
