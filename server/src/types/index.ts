@@ -39,8 +39,10 @@ export interface TaskAttributes {
   id: number;
   /** Название задачи */
   title: string;
-  /** Статус выполнения задачи */
-  status: boolean;
+  // жанр
+  genre: string;
+  // описание
+  description: string;
   /** ID пользователя-владельца задачи */
   user_id: number;
   /** Дата создания записи */
@@ -90,7 +92,8 @@ export class UserModel extends Model<UserAttributes, UserCreationAttributes> imp
 export class TaskModel extends Model<TaskAttributes, TaskCreationAttributes> implements TaskAttributes {
   declare id: number;
   declare title: string;
-  declare status: boolean;
+  declare genre: string;
+  declare description: string;
   declare user_id: number;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
@@ -270,7 +273,8 @@ export interface UpdateUserData {
  */
 export interface CreateTaskData {
   title: string;
-  status?: boolean;
+  genre: string;
+  description: string;
   user_id: number;
 }
 
@@ -279,7 +283,8 @@ export interface CreateTaskData {
  */
 export interface UpdateTaskData {
   title?: string;
-  status?: boolean;
+  genre?: string;
+  description?: string;
 }
 
 // ============================================================================

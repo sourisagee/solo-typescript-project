@@ -7,7 +7,8 @@ class Task
 {
   declare id: number;
   declare title: string;
-  declare status: boolean;
+  declare genre: string;
+  declare description: string;
   declare user_id: number;
   declare readonly createdAt: Date;
   declare readonly updatedAt: Date;
@@ -29,11 +30,16 @@ export default (sequelize: Sequelize): typeof Task => {
         type: DataTypes.INTEGER,
       },
       title: {
+        allowNull: false,
         type: DataTypes.STRING,
       },
-      status: {
-        type: DataTypes.BOOLEAN,
-        defaultValue: false,
+      genre: {
+        allowNull: false,
+        type: DataTypes.STRING,
+      },
+      description: {
+        allowNull: false,
+        type: DataTypes.STRING,
       },
       user_id: {
         type: DataTypes.INTEGER,
@@ -64,50 +70,3 @@ export default (sequelize: Sequelize): typeof Task => {
 
   return Task;
 };
-
-// const { Model } = require('sequelize');
-
-// module.exports = (sequelize, DataTypes) => {
-//   class Task extends Model {
-//     static associate(models) {
-//       Task.belongsTo(models.User, {
-//         foreignKey: 'user_id',
-//       })
-//     }
-//   }
-//   Task.init({
-//     id: {
-//       allowNull: false,
-//       autoIncrement: true,
-//       primaryKey: true,
-//       type: DataTypes.INTEGER
-//     },
-//     title: {
-//       allowNull: false,
-//       type: DataTypes.STRING
-//     },
-//     status: {
-//       allowNull: false,
-//       type: DataTypes.BOOLEAN
-//     },
-//     user_id: {
-//       type: DataTypes.INTEGER,
-//       references: {
-//         model: { tableName: 'Users' },
-//         key: 'id'
-//       }
-//     },
-//     createdAt: {
-//       allowNull: false,
-//       type: DataTypes.DATE
-//     },
-//     updatedAt: {
-//       allowNull: false,
-//       type: DataTypes.DATE
-//     }
-//   }, {
-//     sequelize,
-//     modelName: 'Task',
-//   });
-//   return Task;
-// };
