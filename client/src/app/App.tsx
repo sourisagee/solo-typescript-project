@@ -48,7 +48,7 @@ export default function App(): React.JSX.Element {
       <BrowserRouter>
         <NavBar user={user} handleSignOut={handleSignOut} />
         <Routes>
-          <Route path="/" element={<MainPage />} />
+          <Route path="/" element={<MainPage user={user} />} />
           <Route path="/signUp" element={<SignUpPage setUser={setUser} />} />
           <Route path="/signIn" element={<SignInPage setUser={setUser} />} />
           <Route path="/signOut" element={<SignOutPage setUser={setUser} />} />
@@ -58,9 +58,7 @@ export default function App(): React.JSX.Element {
           />
           <Route
             path="/allTasks"
-            element={
-              <AllTasksPage user={user} allTasks={allTasks} setAllTasks={setAllTasks} />
-            }
+            element={<AllTasksPage user={user} allTasks={allTasks} setAllTasks={setAllTasks} />}
           />
           <Route path="/userTasks" element={<UserTasksPage user={user} />} />
           <Route path="/task/:taskId" element={<OneTaskPage user={user} />} />

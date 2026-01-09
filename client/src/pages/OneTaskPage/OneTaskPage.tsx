@@ -11,6 +11,8 @@ interface OneTaskPageProps {
 
 const INITIAL_FORM_DATA: UpdateTaskData = {
   title: '',
+  genre: '',
+  description: '',
 };
 
 export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Element {
@@ -34,7 +36,11 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
 
         if (response.data) {
           setCurrentTask(response.data);
-          setFormData({ title: response.data.title });
+          setFormData({
+            title: response.data.title,
+            genre: response.data.genre,
+            description: response.data.description,
+          });
         }
       } catch (error) {
         console.log(error);
@@ -70,25 +76,25 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
     }
   };
 
-  if (!currentTask) return <div>Поиск задачи...</div>;
+  if (!currentTask) return <div>Поиск идеи...</div>;
 
   const isOwner = user && currentTask.user_id === user.id;
-  const isAdmin = user && user.role === 'admin';
-  const canModify = isOwner || isAdmin;
+  // const isAdmin = user && user.role === 'admin';
+  // const canModify = isOwner || isAdmin;
 
   return (
     <>
       <Container className="py-5">
         <Row className="justify-content-center">
-          <Col xs={12} sm={6} md={4} lg={3} className="mb-3">
+          <Col xs={12} md={8} lg={8} xl={6} className="mb-3">
             <Card className="h-100">
               <Card.Header className="bg-primary text-white">
-                <h3 className="mb-0">Текущая задача</h3>
+                <h3 className="mb-0">Текущая идея</h3>
               </Card.Header>
 
               <Card.Body>
                 <Card.Title className="fs-6">
-                  <h5>Задача №{currentTask.id}</h5>
+                  <h5>Идея №{currentTask.id}</h5>
                 </Card.Title>
 
                 {editMode ? (
@@ -97,35 +103,40 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
                     <Form.Control
                       name="title"
                       value={formData.title || ''}
-                      onChange={(e) =>
-                        setFormData({ ...formData, title: e.target.value })
-                      }
+                      onChange={(e) => setFormData({ ...formData, title: e.target.value })}
+                    />
+
+                    <Form.Label>Жанр:</Form.Label>
+                    <Form.Control
+                      name="genre"
+                      value={formData.genre || ''}
+                      onChange={(e) => setFormData({ ...formData, genre: e.target.value })}
+                    />
+
+                    <Form.Label>Описание:</Form.Label>
+                    <Form.Control
+                      name="description"
+                      value={formData.description || ''}
+                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                     />
                   </Form.Group>
                 ) : (
                   <Card.Text>
                     <strong>Название:</strong> {currentTask.title} <br />
+                    <strong>Жанр:</strong> {currentTask.genre} <br />
+                    <strong>Описание:</strong> {currentTask.description} <br />
                   </Card.Text>
                 )}
               </Card.Body>
 
-              {canModify && (
+              {isOwner && (
                 <Card.Footer className="d-flex justify-content-center">
                   {editMode ? (
                     <>
-                      <Button
-                        variant="success"
-                        size="sm"
-                        onClick={handleUpdate}
-                        className="me-2"
-                      >
+                      <Button variant="success" size="sm" onClick={handleUpdate} className="me-2">
                         Сохранить
                       </Button>
-                      <Button
-                        variant="secondary"
-                        size="sm"
-                        onClick={() => setEditMode(false)}
-                      >
+                      <Button variant="secondary" size="sm" onClick={() => setEditMode(false)}>
                         Отмена
                       </Button>
                     </>
@@ -154,14 +165,12 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
           </Col>
         </Row>
 
-        {canModify && (
+        {isOwner && (
           <Modal show={showDeleteModal} onHide={() => setShowDeleteModal(false)}>
             <Modal.Header closeButton>
               <Modal.Title>Подтверждение удаления</Modal.Title>
             </Modal.Header>
-            <Modal.Body>
-              Вы уверены, что хотите удалить задачу "{currentTask.title}"?
-            </Modal.Body>
+            <Modal.Body>Вы уверены, что хотите удалить идею "{currentTask.title}"?</Modal.Body>
             <Modal.Footer>
               <Button variant="secondary" onClick={() => setShowDeleteModal(false)}>
                 Отмена

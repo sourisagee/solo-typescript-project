@@ -48,8 +48,8 @@ export default function UserAccountPage({ user }: UserAccountPageProps) {
                 <Card.Text>
                   <strong>Имя пользователя:</strong> {user.username} <br />
                   <strong>Email пользователя: </strong> {user.email} <br />
-                  <strong>Роль пользователя: </strong>{' '}
-                  {user.role === 'admin' ? 'Администратор' : 'Обычный'} <br />
+                  <strong>Роль пользователя: </strong>
+                  {user.role === 'writer' ? 'Писатель' : 'Вдохновитель'} <br />
                 </Card.Text>
               </Card.Body>
             </Card>
@@ -58,6 +58,4 @@ export default function UserAccountPage({ user }: UserAccountPageProps) {
       </Container>
     </>
   );
-
-  // return <div>UserAccountPage</div>;
 }

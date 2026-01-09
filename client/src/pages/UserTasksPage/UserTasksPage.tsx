@@ -11,12 +11,14 @@ interface UserTasksPageProps {
 
 interface NewTaskInputs {
   title: string;
-  status?: boolean;
+  genre: string;
+  description: string;
 }
 
 const INITIAL_TASK_INPUTS: NewTaskInputs = {
   title: '',
-  status: false,
+  genre: '',
+  description: '',
 };
 
 export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.Element {
@@ -49,7 +51,8 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
     try {
       const response = await TaskApi.create({
         title: task.title.trim(),
-        status: false,
+        genre: task.genre.trim(),
+        description: task.description.trim(),
         user_id: user.id,
       });
       console.log('Full response:', response);
@@ -79,7 +82,7 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
           <Col md={8} lg={6}>
             <Card className="shadow">
               <Card.Header className="bg-primary text-white">
-                <h3 className="mb-0">Создание новой задачи</h3>
+                <h3 className="mb-0">Создание новой идеи</h3>
               </Card.Header>
 
               <Card.Body className="p-4">
@@ -94,33 +97,27 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
                       placeholder="Введите название..."
                       required
                     />
-                  </Form.Group>
 
-                  {/* <Form.Group className="mb-3">
-                    <Form.Label>Адрес</Form.Label>
+                    <Form.Label>Жанр</Form.Label>
                     <Form.Control
-                      as="textarea"
-                      rows={3}
-                      name="address"
-                      value={meetup.address}
+                      type="text"
+                      name="genre"
+                      value={task.genre}
                       onChange={handleChange}
-                      placeholder="Введите адрес..."
+                      placeholder="Введите жанр..."
+                      required
+                    />
+
+                    <Form.Label>Описание</Form.Label>
+                    <Form.Control
+                      type="text"
+                      name="description"
+                      value={task.description}
+                      onChange={handleChange}
+                      placeholder="Введите описание..."
                       required
                     />
                   </Form.Group>
-
-                  <Form.Group className="mb-4">
-                    <Form.Label>Максимальное количество участников</Form.Label>
-                    <Form.Control
-                      type="number"
-                      name="maxParticipants"
-                      value={meetup.maxParticipants}
-                      onChange={handleChange}
-                      min="1"
-                      placeholder="Задайте максимальное количество участников..."
-                      required
-                    />
-                  </Form.Group> */}
 
                   <div className="d-grid gap-2 d-md-flex justify-content-md-end">
                     <Button
@@ -141,12 +138,12 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
         </Row>
 
         <div className="text-center mb-5 mt-5">
-          <h2>Мои задачи</h2>
+          <h2>Мои идеи</h2>
         </div>
 
         {userTasks.length === 0 && (
           <div className="text-center mb-5 mt-5">
-            <h5>Пусто... Создайте вашу первую задачу!</h5>
+            <h5>Пусто... Создайте вашу первую идею!</h5>
           </div>
         )}
 
@@ -157,10 +154,12 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
                 <Card className="h-100">
                   <Card.Body>
                     <Card.Title className="fs-6">
-                      <h5>Задача №{task.id}</h5>
+                      <h5>Идея №{task.id}</h5>
                     </Card.Title>
                     <Card.Text>
                       <strong>Название:</strong> {task.title} <br />
+                      <strong>Жанр:</strong> {task.genre} <br />
+                      <strong>Описание:</strong> {task.description} <br />
                     </Card.Text>
                   </Card.Body>
 
@@ -189,13 +188,11 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
       <div className="text-center">
         <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
         <p className="mt-4 text-gray-600">
-          Добавление новых задач доступно только для авторизованных пользователей. <br />
+          Добавление новых идей доступно только для авторизованных пользователей. <br />
           <br />
           Для доступа к функционалу приложения войдите или зарегистрируйтесь.
         </p>
       </div>
     </div>
   );
-
-  // return <div>UserTasksPage</div>;
 }

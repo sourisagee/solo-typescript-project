@@ -1,7 +1,12 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import Accordion from 'react-bootstrap/Accordion';
+import type { UserAttributes } from '../../types/authTypes';
 
-export default function MainPage(): React.JSX.Element {
+interface MainPageProps {
+  user: UserAttributes | null;
+}
+
+export default function MainPage({ user }: MainPageProps): React.JSX.Element {
   const location = useLocation();
   const isMainPage: boolean = location.pathname === '/';
 
@@ -12,24 +17,63 @@ export default function MainPage(): React.JSX.Element {
         {isMainPage && (
           <div>
             <Accordion defaultActiveKey="0">
+              {!user && (
+                <Accordion.Item eventKey="0">
+                  <Accordion.Header>
+                    <strong>Как мне начать пользоваться приложением?</strong>
+                  </Accordion.Header>
+                  <Accordion.Body>
+                    Пожалуйста, <strong>зарегистрируйтесь или авторизуйтесь</strong> для доступа к
+                    приложению.
+                  </Accordion.Body>
+                </Accordion.Item>
+              )}
+
               <Accordion.Item eventKey="0">
                 <Accordion.Header>
-                  <strong>Как мне начать пользоваться приложением?</strong>
+                  <strong>Кто мы?</strong>
                 </Accordion.Header>
                 <Accordion.Body>
-                  Пожалуйста, зарегистрируйтесь или авторизуйтесь для доступа к
-                  приложению.
+                  Привет! <strong>StoryMuse</strong> – это приложение для писателей и тех, кто хочет
+                  поделиться своими идеями.
+                  <br />
+                  <br />
+                  Здесь пользователи могут разместить свои идеи и получить возможность воплотить их
+                  в реальность, а авторы произведений – вдохновиться и связаться с автором задумки
+                  для подробного обсуждения концепта, имеющихся наработок и дальнейшего
+                  сотрудничества.
                 </Accordion.Body>
               </Accordion.Item>
 
-              {/* <Accordion.Item eventKey="1">
+              <Accordion.Item eventKey="0">
                 <Accordion.Header>
-                  <strong>header</strong>
+                  <strong>Какой функционал будет мне доступен после авторизации?</strong>
                 </Accordion.Header>
                 <Accordion.Body>
-                  text
+                  <div>
+                    <p>
+                      <strong>Для авторов идей и вдохновителей:</strong>
+                    </p>
+                    <ul>
+                      <li>Создание, редактирование, удаление ваших идей</li>
+                      <li>Просмотр всех размещенных в приложении идей</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p>
+                      <strong>Для писателей и авторов произведений:</strong>
+                    </p>
+                    <ul>
+                      <li>Просмотр всех доступных идей, опубликованных вдохновителями</li>
+                      <li>
+                        Получение контактов автора понравившейся идеи для ее дальнейшего обсуждения
+                        и сотрудничества
+                      </li>
+                    </ul>
+                  </div>
                 </Accordion.Body>
-              </Accordion.Item> */}
+              </Accordion.Item>
             </Accordion>
           </div>
         )}

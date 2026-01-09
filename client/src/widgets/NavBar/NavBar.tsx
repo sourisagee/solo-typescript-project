@@ -30,10 +30,11 @@ export default function NavBar({ handleSignOut, user }: NavBarProps): React.JSX.
     return (
       <Navbar expand="lg" className="bg-body-tertiary">
         <Container>
-          <Navbar.Brand onClick={() => navigate('/')}>Главная</Navbar.Brand>
+          <Navbar.Brand>StoryMuse</Navbar.Brand>
           <Navbar.Toggle aria-controls="basic-navbar-nav" />
           <Navbar.Collapse id="basic-navbar-nav">
             <Nav className="me-auto">
+              <Nav.Link onClick={() => navigate('/')}>Главная</Nav.Link>
               <Nav.Link onClick={() => navigate('/signUp')}>Регистрация</Nav.Link>
               <Nav.Link onClick={() => navigate('/signIn')}>Вход</Nav.Link>
             </Nav>
@@ -58,17 +59,16 @@ export default function NavBar({ handleSignOut, user }: NavBarProps): React.JSX.
   //       </Navbar>
   //     );
 
-  // мы на странице приложения
-  // if (location.pathname === '/app')
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
-        <Navbar.Brand onClick={() => navigate('/')}>Главная</Navbar.Brand>
+        <Navbar.Brand>StoryMuse</Navbar.Brand>
         <Navbar.Toggle aria-controls="basic-navbar-nav" />
         <Navbar.Collapse id="basic-navbar-nav">
           <Nav>
-            <Nav.Link onClick={() => navigate('/allTasks')}>Все задачи</Nav.Link>
-            <Nav.Link onClick={() => navigate('/userTasks')}>Мои задачи</Nav.Link>
+            <Nav.Link onClick={() => navigate('/')}>Главная</Nav.Link>
+            <Nav.Link onClick={() => navigate('/allTasks')}>Все идеи</Nav.Link>
+            <Nav.Link onClick={() => navigate('/userTasks')}>Мои идеи</Nav.Link>
             <Nav.Link onClick={() => navigate(`/account/${user.id}`)}>
               Мой аккаунт
             </Nav.Link>
