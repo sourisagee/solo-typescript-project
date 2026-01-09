@@ -23,7 +23,7 @@ module.exports = {
       },
       role: {
         allowNull: false,
-        type: Sequelize.ENUM('admin', 'user'),
+        type: Sequelize.ENUM('writer', 'user'),
         defaultValue: 'user',
       },
       createdAt: {
