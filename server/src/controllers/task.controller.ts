@@ -4,16 +4,14 @@ import formatResponse from '../utils/formatResponse';
 import { TypedResponse } from '../types';
 
 class TaskController {
-  static async getAllTasks(req: Request, res: Response): Promise<void> {
+  static async getAllTasks(_req: Request, res: Response): Promise<void> {
     try {
       const allTasks = await TaskService.getAllTasks();
 
       res.json(formatResponse(200, 'All tasks', allTasks));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Failed to get tasks', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Failed to get tasks', null, errorMessage));
     }
   }
 
@@ -25,9 +23,7 @@ class TaskController {
       res.json(formatResponse(200, 'User tasks', userTasks));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Failed to get user tasks', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Failed to get user tasks', null, errorMessage));
     }
   }
 
@@ -50,9 +46,10 @@ class TaskController {
 
   static async createTask(req: Request, res: TypedResponse): Promise<void> {
     try {
-      const { title, status } = req.body as {
+      const { title, genre, description } = req.body as {
         title?: string;
-        status?: boolean;
+        genre?: string;
+        description?: string;
         user_id?: number;
       };
       const user_id = res.locals.user?.id;
@@ -67,14 +64,22 @@ class TaskController {
         return;
       }
 
-      const newTask = await TaskService.createTask({ title, status, user_id });
+      if (!genre || typeof genre !== 'string' || genre.trim().length === 0) {
+        res.status(400).json(formatResponse(400, 'Genre is invalid'));
+        return;
+      }
+
+      if (!description || typeof description !== 'string' || description.trim().length === 0) {
+        res.status(400).json(formatResponse(400, 'Description is invalid'));
+        return;
+      }
+
+      const newTask = await TaskService.createTask({ title, genre, description, user_id });
 
       res.status(201).json(formatResponse(201, 'Task successfully created', newTask));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Failed to create task', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Failed to create task', null, errorMessage));
     }
   }
 
@@ -87,10 +92,16 @@ class TaskController {
         return;
       }
 
-      const { title, status } = req.body as { title?: string; status?: boolean };
+      const { title, genre, description } = req.body as {
+        title?: string;
+        genre?: string;
+        description?: string;
+      };
 
       if (title !== undefined) (task as unknown as { title: string }).title = title;
-      if (status !== undefined) (task as unknown as { status: boolean }).status = status;
+      if (genre !== undefined) (genre as unknown as { genre: string }).genre = genre;
+      if (description !== undefined)
+        (description as unknown as { description: string }).description = description;
 
       await (task as unknown as { save: () => Promise<void> }).save();
 
@@ -103,9 +114,7 @@ class TaskController {
       );
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Failed to update task', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Failed to update task', null, errorMessage));
     }
   }
 
@@ -123,9 +132,7 @@ class TaskController {
       res.json(formatResponse(200, 'Task successfully deleted'));
     } catch (error) {
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-      res
-        .status(500)
-        .json(formatResponse(500, 'Failed to delete task', null, errorMessage));
+      res.status(500).json(formatResponse(500, 'Failed to delete task', null, errorMessage));
     }
   }
 }
