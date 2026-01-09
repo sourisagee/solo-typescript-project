@@ -12,20 +12,16 @@ function verifyAccessToken(req: Request, res: TypedResponse, next: NextFunction)
     const authHeader = req.headers.authorization;
 
     if (!authHeader) {
-      res
-        .status(403)
-        .json(formatResponse(403, 'Нет заголовка Authorization', null, 'Нет токена'));
+      res.status(403).json(formatResponse(403, 'Нет заголовка Authorization', null, 'Нет токена'));
       return;
     }
 
     const accessToken = authHeader.split(' ')[1];
 
-    if (!authHeader) {
+    if (!accessToken) {
       res
         .status(403)
-        .json(
-          formatResponse(403, 'Нет access токена', null, 'Токен не найден в заголовке'),
-        );
+        .json(formatResponse(403, 'Нет access токена', null, 'Токен не найден в заголовке'));
       return;
     }
 
@@ -39,9 +35,7 @@ function verifyAccessToken(req: Request, res: TypedResponse, next: NextFunction)
     next();
   } catch (error) {
     const errorMessage = error instanceof Error ? error.message : 'Неизвестная ошибка';
-    res
-      .status(403)
-      .json(formatResponse(403, 'Невалидный accesss token', null, errorMessage));
+    res.status(403).json(formatResponse(403, 'Невалидный accesss token', null, errorMessage));
   }
 }
 

@@ -99,9 +99,9 @@ class TaskController {
       };
 
       if (title !== undefined) (task as unknown as { title: string }).title = title;
-      if (genre !== undefined) (genre as unknown as { genre: string }).genre = genre;
+      if (genre !== undefined) (task as unknown as { genre: string }).genre = genre;
       if (description !== undefined)
-        (description as unknown as { description: string }).description = description;
+        (task as unknown as { description: string }).description = description;
 
       await (task as unknown as { save: () => Promise<void> }).save();
 
