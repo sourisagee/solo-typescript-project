@@ -17,18 +17,6 @@ export default function MainPage({ user }: MainPageProps): React.JSX.Element {
         {isMainPage && (
           <div>
             <Accordion defaultActiveKey="0">
-              {!user && (
-                <Accordion.Item eventKey="0">
-                  <Accordion.Header>
-                    <strong>Как мне начать пользоваться приложением?</strong>
-                  </Accordion.Header>
-                  <Accordion.Body>
-                    Пожалуйста, <strong>зарегистрируйтесь или авторизуйтесь</strong> для доступа к
-                    приложению.
-                  </Accordion.Body>
-                </Accordion.Item>
-              )}
-
               <Accordion.Item eventKey="0">
                 <Accordion.Header>
                   <strong>Кто мы?</strong>
@@ -45,35 +33,49 @@ export default function MainPage({ user }: MainPageProps): React.JSX.Element {
                 </Accordion.Body>
               </Accordion.Item>
 
-              <Accordion.Item eventKey="0">
-                <Accordion.Header>
-                  <strong>Какой функционал будет мне доступен после авторизации?</strong>
-                </Accordion.Header>
-                <Accordion.Body>
-                  <div>
-                    <p>
-                      <strong>Для авторов идей и вдохновителей:</strong>
-                    </p>
-                    <ul>
-                      <li>Создание, редактирование, удаление ваших идей</li>
-                      <li>Просмотр всех размещенных в приложении идей</li>
-                    </ul>
-                  </div>
+              {!user && (
+                <div>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>
+                      <strong>Как мне начать пользоваться приложением?</strong>
+                    </Accordion.Header>
+                    <Accordion.Body>
+                      Пожалуйста, <strong>зарегистрируйтесь или авторизуйтесь</strong> для доступа к
+                      приложению.
+                    </Accordion.Body>
+                  </Accordion.Item>
 
-                  <div>
-                    <p>
-                      <strong>Для писателей и авторов произведений:</strong>
-                    </p>
-                    <ul>
-                      <li>Просмотр всех доступных идей, опубликованных вдохновителями</li>
-                      <li>
-                        Получение контактов автора понравившейся идеи для ее дальнейшего обсуждения
-                        и сотрудничества
-                      </li>
-                    </ul>
-                  </div>
-                </Accordion.Body>
-              </Accordion.Item>
+                  <Accordion.Item eventKey="0">
+                    <Accordion.Header>
+                      <strong>Какой функционал будет мне доступен после авторизации?</strong>
+                    </Accordion.Header>
+                    <Accordion.Body>
+                      <div>
+                        <p>
+                          <strong>Для авторов идей и вдохновителей:</strong>
+                        </p>
+                        <ul>
+                          <li>Создание, редактирование, удаление ваших идей</li>
+                          <li>Просмотр всех размещенных в приложении идей</li>
+                        </ul>
+                      </div>
+
+                      <div>
+                        <p>
+                          <strong>Для писателей и авторов произведений:</strong>
+                        </p>
+                        <ul>
+                          <li>Просмотр всех доступных идей, опубликованных вдохновителями</li>
+                          <li>
+                            Получение контактов автора понравившейся идеи для ее дальнейшего
+                            обсуждения и сотрудничества
+                          </li>
+                        </ul>
+                      </div>
+                    </Accordion.Body>
+                  </Accordion.Item>
+                </div>
+              )}
             </Accordion>
           </div>
         )}

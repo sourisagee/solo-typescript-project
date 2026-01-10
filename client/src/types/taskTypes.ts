@@ -1,9 +1,12 @@
+import type { UserAttributes } from './authTypes';
+
 export interface TaskAttributes {
   id: number;
   title: string;
   genre: string;
   description: string;
   user_id: number;
+  User: UserAttributes;
   createdAt?: string;
   updatedAt?: string;
 }

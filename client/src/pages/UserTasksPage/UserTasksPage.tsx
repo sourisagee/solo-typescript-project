@@ -75,7 +75,7 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
   };
 
   // авторизованы
-  if (user)
+  if (user && user.role === 'user')
     return (
       <Container className="py-5">
         <Row className="justify-content-center">
@@ -183,16 +183,33 @@ export default function UserTasksPage({ user }: UserTasksPageProps): React.JSX.E
     );
 
   // если мы не авторизованы
-  return (
-    <div className="flex min-h-screen items-center justify-center">
-      <div className="text-center">
-        <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-        <p className="mt-4 text-gray-600">
-          Добавление новых идей доступно только для авторизованных пользователей. <br />
-          <br />
-          Для доступа к функционалу приложения войдите или зарегистрируйтесь.
-        </p>
+  if (!user)
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">
+            Добавление новых идей доступно только для авторизованных пользователей. <br />
+            <br />
+            Для доступа к функционалу приложения войдите или зарегистрируйтесь.
+          </p>
+        </div>
       </div>
-    </div>
-  );
+    );
+
+  if (user && user.role === 'writer')
+    return (
+      <div className="flex min-h-screen items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
+          <p className="mt-4 text-gray-600">
+            Добавление новых идей доступно только для вдохновителей. <br />
+            <br />
+            Хорошая новость: как писатель вы можете просмотреть все идеи <br />
+            и получить контакты нужного автора, <br />
+            чтобы связаться с ним и обсудить все интересующие детали!
+          </p>
+        </div>
+      </div>
+    );
 }

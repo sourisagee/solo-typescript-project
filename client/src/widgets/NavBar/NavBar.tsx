@@ -59,6 +59,26 @@ export default function NavBar({ handleSignOut, user }: NavBarProps): React.JSX.
   //       </Navbar>
   //     );
 
+  if (user && user.role === 'user')
+    return (
+      <Navbar expand="lg" className="bg-body-tertiary">
+        <Container>
+          <Navbar.Brand>StoryMuse</Navbar.Brand>
+          <Navbar.Toggle aria-controls="basic-navbar-nav" />
+          <Navbar.Collapse id="basic-navbar-nav">
+            <Nav>
+              <Nav.Link onClick={() => navigate('/')}>Главная</Nav.Link>
+              <Nav.Link onClick={() => navigate('/allTasks')}>Все идеи</Nav.Link>
+              <Nav.Link onClick={() => navigate('/userTasks')}>Мои идеи</Nav.Link>
+              <Nav.Link onClick={() => navigate(`/account/${user.id}`)}>Мой аккаунт</Nav.Link>
+              <Nav.Link onClick={onSignOut}>Выход</Nav.Link>
+            </Nav>
+          </Navbar.Collapse>
+        </Container>
+      </Navbar>
+    );
+
+  // роль пользователя -- писатель (авторизован)
   return (
     <Navbar expand="lg" className="bg-body-tertiary">
       <Container>
@@ -68,13 +88,7 @@ export default function NavBar({ handleSignOut, user }: NavBarProps): React.JSX.
           <Nav>
             <Nav.Link onClick={() => navigate('/')}>Главная</Nav.Link>
             <Nav.Link onClick={() => navigate('/allTasks')}>Все идеи</Nav.Link>
-            <Nav.Link onClick={() => navigate('/userTasks')}>Мои идеи</Nav.Link>
-            <Nav.Link onClick={() => navigate(`/account/${user.id}`)}>
-              Мой аккаунт
-            </Nav.Link>
-            {/* <Nav.Link onClick={() => navigate('/meetup/:meetupId')}>
-              Создать митап
-            </Nav.Link> */}
+            <Nav.Link onClick={() => navigate(`/account/${user.id}`)}>Мой аккаунт</Nav.Link>
             <Nav.Link onClick={onSignOut}>Выход</Nav.Link>
           </Nav>
         </Navbar.Collapse>

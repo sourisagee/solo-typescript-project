@@ -4,6 +4,7 @@ import { useNavigate, useParams } from 'react-router-dom';
 import { Card, Col, Container, Row, Button, Form, Modal } from 'react-bootstrap';
 import type { UserAttributes } from '../../types/authTypes';
 import type { TaskAttributes, UpdateTaskData } from '../../types/taskTypes';
+import { UserApi } from '../../entities';
 
 interface OneTaskPageProps {
   user: UserAttributes | null;
@@ -25,6 +26,9 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
   const [editMode, setEditMode] = useState(false);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
+  const [taskOwnerContacts, setTaskOwnerContacts] = useState<TaskOwnerContacts>();
+  const [showContactsModal, setShowContactsModal] = useState(false);
+
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -35,6 +39,8 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
         const response = await TaskApi.getById(numTaskId);
 
         if (response.data) {
+          console.log(response.data);
+
           setCurrentTask(response.data);
           setFormData({
             title: response.data.title,
@@ -76,11 +82,21 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
     }
   };
 
+  const handleContactsRequest = async (): Promise<void> => {
+    try {
+      if (!currentTask) return;
+
+      const currentTaskOwnerId: number = currentTask.user_id;
+
+      const response = setShowContactsModal(true);
+    } catch (error) {
+      console.log(error);
+    }
+  };
+
   if (!currentTask) return <div>Поиск идеи...</div>;
 
   const isOwner = user && currentTask.user_id === user.id;
-  // const isAdmin = user && user.role === 'admin';
-  // const canModify = isOwner || isAdmin;
 
   return (
     <>
@@ -128,6 +144,14 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
                   </Card.Text>
                 )}
               </Card.Body>
+
+              {user && user.role === 'writer' && (
+                <div className="d-flex justify-content-center mt-3 mb-3">
+                  <Button onClick={() => setShowContactsModal(true)} variant={'primary'}>
+                    Связаться с автором
+                  </Button>
+                </div>
+              )}
 
               {isOwner && (
                 <Card.Footer className="d-flex justify-content-center">
@@ -177,6 +201,23 @@ export default function OneTaskPage({ user }: OneTaskPageProps): React.JSX.Eleme
               </Button>
               <Button variant="danger" onClick={handleDelete}>
                 Удалить
+              </Button>
+            </Modal.Footer>
+          </Modal>
+        )}
+
+        {user && user.role === 'writer' && (
+          <Modal show={showContactsModal} onHide={() => setShowContactsModal(false)}>
+            <Modal.Header closeButton>
+              <Modal.Title>Контакты автора идеи</Modal.Title>
+            </Modal.Header>
+            <Modal.Body>
+              <strong>Имя вдохновителя:</strong> {currentTask.User.username} <br />
+              <strong>Email вдохновителя:</strong> {currentTask.User.email} <br />
+            </Modal.Body>
+            <Modal.Footer>
+              <Button variant="primary" onClick={() => setShowContactsModal(false)}>
+                Закрыть
               </Button>
             </Modal.Footer>
           </Modal>
