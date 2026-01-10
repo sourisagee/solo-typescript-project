@@ -18,7 +18,7 @@ const seeder = {
           genre: 'Фэнтези',
           description:
             'Археолог обнаруживает древний город, скрытый на дне океана, где обитают потомки атлантов',
-          user_id: 1,
+          user_id: 4,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
@@ -45,7 +45,7 @@ const seeder = {
           genre: 'Драма',
           description:
             'Фотограф обнаруживает, что может видеть прошлое людей через их фотографии, что приводит его к расследованию старого преступления',
-          user_id: 1,
+          user_id: 4,
           createdAt: new Date(),
           updatedAt: new Date(),
         },
@@ -90,7 +90,7 @@ const seeder = {
           genre: 'Приключения',
           description:
             'Подросток обнаруживает, что является наследником древнего общества, защищающего мир снов от кошмаров',
-          user_id: 1,
+          user_id: 4,
           createdAt: new Date(),
           updatedAt: new Date(),
         },

@@ -15,6 +15,7 @@ const seeder = {
     const user1Password = await bcrypt.hash('12345678Qq!', 10);
     const user2Password = await bcrypt.hash('12345678Qq!', 10);
     const user3Password = await bcrypt.hash('12345678Qq!', 10);
+    const user4Password = await bcrypt.hash('12345678Qq!', 10);
 
     const users: UserSeedData[] = [
       {
@@ -37,6 +38,14 @@ const seeder = {
         username: 'jane',
         email: 'jane@example.com',
         password: user3Password,
+        role: 'user',
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      },
+      {
+        username: 'robin',
+        email: 'robin@example.com',
+        password: user4Password,
         role: 'user',
         createdAt: new Date(),
         updatedAt: new Date(),
